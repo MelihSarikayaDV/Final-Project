@@ -24,6 +24,12 @@ public class HudView : MonoBehaviour
         Pop(orderCard);
     }
 
+    public void HideOrder()
+    {
+        orderText.text = "Apt ??";
+        Pop(orderCard);
+    }
+
     public void ShowScore(int score)
     {
         scoreText.text = score.ToString();

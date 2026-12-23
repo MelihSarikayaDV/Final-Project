@@ -30,6 +30,16 @@ public class DoorButton : MonoBehaviour
         content.DOPunchScale(Vector3.one * 0.06f, 0.2f).SetLink(gameObject);
     }
 
+    /// <summary>Hides the plate text while the player is memorising the order.</summary>
+    public void ShowNumber(bool visible)
+    {
+        numberText.enabled = visible;
+        if (!visible) return;
+
+        content.DOKill(true);
+        content.DOPunchScale(Vector3.one * 0.06f, 0.2f).SetLink(gameObject);
+    }
+
     public void ShowCorrect()
     {
         Flash(correctColor);

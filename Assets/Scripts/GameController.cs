@@ -4,13 +4,14 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
-/// <summary>Delivery rules: click the ordered apartment before time runs out.</summary>
+/// <summary>Delivery rules: memorise the apartment, then find its door before time runs out.</summary>
 public class GameController : MonoBehaviour
 {
     private const int Goal = 10;
     private const int MaxLives = 3;
     private const float StartSeconds = 7f;
     private const float MinSeconds = 3.5f;
+    private const float MemoriseSeconds = 2f;
 
     [SerializeField] private DoorButton[] doors;
     [SerializeField] private HudView hud;
@@ -25,6 +26,7 @@ public class GameController : MonoBehaviour
     private int lives = MaxLives;
     private int delivered;
     private bool waiting;
+    private float memoriseLeft;
     private bool finished;
 
     private void Start()
@@ -46,6 +48,13 @@ public class GameController : MonoBehaviour
         if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame) pauseMenu.HandleEscape();
         if (pauseMenu.IsPaused || waiting) return;
 
+        if (memoriseLeft > 0f)
+        {
+            memoriseLeft -= Time.deltaTime;
+            if (memoriseLeft <= 0f) HideOrder();
+            return;
+        }
+
         timeLeft = Mathf.Max(0f, timeLeft - Time.deltaTime);
         hud.ShowTime(timeLeft, timeTotal);
         if (timeLeft <= 0f) Miss(null);
@@ -53,7 +62,7 @@ public class GameController : MonoBehaviour
 
     private void OnDoorClicked(DoorButton door)
     {
-        if (finished || waiting || pauseMenu.IsPaused) return;
+        if (finished || waiting || memoriseLeft > 0f || pauseMenu.IsPaused) return;
 
         if (door.Number != target)
         {
@@ -62,6 +71,7 @@ public class GameController : MonoBehaviour
         }
 
         door.ShowCorrect();
+        hud.ShowOrder(target);
         AudioManager.PlayCorrect();
         delivered++;
         score += 100 + Mathf.RoundToInt(timeLeft * 10f);
@@ -75,6 +85,8 @@ public class GameController : MonoBehaviour
     private void Miss(DoorButton door)
     {
         if (door != null) door.ShowWrong();
+        // Show what the order was, so a mistake can be checked.
+        hud.ShowOrder(target);
         AudioManager.PlayWrong();
         lives--;
         hud.ShowLives(lives);
@@ -108,8 +120,16 @@ public class GameController : MonoBehaviour
         timeTotal = Mathf.Max(MinSeconds, StartSeconds - delivered * 0.4f);
         timeLeft = timeTotal;
         waiting = false;
+        memoriseLeft = MemoriseSeconds;
+        foreach (DoorButton door in doors) door.ShowNumber(false);
         hud.ShowOrder(target);
         hud.ShowTime(timeLeft, timeTotal);
+    }
+
+    private void HideOrder()
+    {
+        hud.HideOrder();
+        foreach (DoorButton door in doors) door.ShowNumber(true);
     }
 
     private void Finish(bool won)

@@ -1,6 +1,6 @@
 # Leave At The Door
 
-> A night-shift courier game: find the right apartment door before the timer runs out.
+> A night-shift courier game: memorise the apartment number, then find its door before the timer runs out.
 
 Name: Melih Sarıkaya · Student No: [ ] · GitHub: MelihSarikayaDV
 Unity version: 6000.6.8f1
@@ -8,13 +8,13 @@ Figma board: https://www.figma.com/design/BnwnVLbZXsRbM4lHLgWMTO/Untitled?node-i
 Gameplay video: `Video/Melih-Sarikaya-Gameplay.mp4`
 
 ## 1. Concept
-You are a late-night courier in a dim apartment building. Each order names an apartment, and you have a few seconds to click the matching door. Deliver 10 packages to finish your shift without losing all three lives.
+You are a late-night courier in a dim apartment building. Each order names an apartment for two seconds; you then have a few seconds to find that door from memory. Deliver 10 packages to finish your shift without losing all three lives.
 
 ## 2. Core Mechanic
-- **The player:** reads the order card and clicks the matching door in a 3 × 3 grid. Door numbers are shuffled after every order.
+- **The player:** memorises the order card (2 s, door numbers hidden), then the card turns to `Apt ??`, the numbers appear and the player clicks that door in a 3 × 3 grid. Door numbers are shuffled after every order.
 - **Win when:** 10 packages are delivered.
 - **Lose when:** lives reach 0. A wrong door or an expired timer costs one life.
-- The timer starts at 7 seconds and gets 0.4 s shorter per delivery, down to 3.5 s.
+- The timer starts after the memorise phase, at 7 seconds, and gets 0.4 s shorter per delivery, down to 3.5 s.
 
 ## 3. Controls
 | Key / Input | Action |
@@ -25,7 +25,7 @@ You are a late-night courier in a dim apartment building. Each order names an ap
 ## 4. UI Vision
 - **Feel:** dark and tense, with quick, snappy feedback.
 - **Inspirations:** *Papers, Please* (one clear order to check against the world), *Five Nights at Freddy's* (time pressure in a dim place), *Firewatch* (flat warm colours and clean type).
-- **At a glance:** the order card shows the target, the bottom bar shows remaining time, hearts show lives, and the top-right card shows score and progress.
+- **At a glance:** the order card shows the target while memorising, the bottom bar shows remaining time, hearts show lives, and the top-right card shows score and progress.
 
 ## 5. Style Guide
 | Item | Value |
