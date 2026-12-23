@@ -1,96 +1,92 @@
-# \# Leave At The Door
+# Leave At The Door
 
-# 
+> A night-shift courier game: find the right apartment door before the timer runs out.
 
-# \*\*Figma Board:\*\* https://www.figma.com/design/BnwnVLbZXsRbM4lHLgWMTO/Untitled?node-id=0-1\&t=rTq9YW3mcNjP940n-1
+Name: Melih Sarıkaya · Student No: [ ] · GitHub: MelihSarikayaDV
+Unity version: 6000.6.8f1
+Figma board: https://www.figma.com/design/BnwnVLbZXsRbM4lHLgWMTO/Untitled?node-id=0-1&t=rTq9YW3mcNjP940n-1
+Gameplay video: `Video/Melih-Sarikaya-Gameplay.mp4`
 
-# 
+## 1. Concept
+You are a late-night courier in a dim apartment building. Each order names an apartment, and you have a few seconds to click the matching door. Deliver 10 packages to finish your shift without losing all three lives.
 
-# \---
+## 2. Core Mechanic
+- **The player:** reads the order card and clicks the matching door in a 3 × 3 grid. Door numbers are shuffled after every order.
+- **Win when:** 10 packages are delivered.
+- **Lose when:** lives reach 0. A wrong door or an expired timer costs one life.
+- The timer starts at 7 seconds and gets 0.4 s shorter per delivery, down to 3.5 s.
 
-# 
+## 3. Controls
+| Key / Input | Action |
+|---|---|
+| Left mouse click | Choose a door, press buttons |
+| ESC | Pause / resume, close Settings |
 
-# \## 1. Game Overview
+## 4. UI Vision
+- **Feel:** dark and tense, with quick, snappy feedback.
+- **Inspirations:** *Papers, Please* (one clear order to check against the world), *Five Nights at Freddy's* (time pressure in a dim place), *Firewatch* (flat warm colours and clean type).
+- **At a glance:** the order card shows the target, the bottom bar shows remaining time, hearts show lives, and the top-right card shows score and progress.
 
-# \*\*Leave At The Door\*\* is a first-person psychological horror game set in a dimly lit apartment building. You play as a late-night courier starting at the building's entrance, tasked with delivering packages to different apartments while avoiding strange threats in the hallways.
+## 5. Style Guide
+| Item | Value |
+|---|---|
+| Font | Space Grotesk (Bold for titles and buttons, Regular for body) |
+| Colours | `#0E0F12` background, `#181B20` panels, `#E09F3E` buttons and highlights, `#B8332A` alerts, `#EAE6DF` text |
+| Button style | Small rounded corners, 9-sliced. Primary is amber with dark text, secondary is dark slate with light text |
+| Reference resolution | 1920 × 1080, Match 0.5 |
 
-# 
+## 6. Project Structure
+```
+Assets/
+  Scenes/    Splash, MainMenu, Game
+  Scripts/
+  Art/UI/
+  Fonts/
+  Prefabs/
+  Audio/
+  Plugins/   DOTween
+Video/       Melih-Sarikaya-Gameplay.mp4
+```
+- **Scenes in Build order:** 0 Splash · 1 MainMenu · 2 Game
+- **Naming:** PascalCase, no spaces, no Turkish characters (e.g. `UI_Icon_Heart.png`, `PauseMenu.cs`)
 
-# \## 2. Core Gameplay Loop
+## 7. Screen List
+| # | Screen | What's on it | Goes to | Status |
+|---|---|---|---|---|
+| 1 | Splash | Logo, loading bar | Main Menu (auto) | Done |
+| 2 | Main Menu | Title, Play, Settings, Quit | Game Play, Settings | Done |
+| 3 | Settings | Volume slider, music toggle, quality dropdown, Back | Main Menu / Pause | Done |
+| 4 | Game Play | Order, score, delivery count, time, lives, Pause button | Pause, Game Over / Win | Done |
+| 5 | Pause | Resume, Settings, Main Menu | Game Play, Settings, Main Menu | Done |
+| 6 | Game Over / Win | Result, score, deliveries, Restart, Main Menu | Game Play, Main Menu | Done |
 
-# 1\. Check the delivery label to see which apartment number needs the next package.
+## 8. Juice List
+| # | Where | Effect | Trigger | DOTween | Status |
+|---|---|---|---|---|---|
+| 1 | All buttons | Hover grow, punch scale | Hover / click | DOScale, DOPunchScale | Done |
+| 2 | Menu title | Breathing | Always (loop) | DOScale + Yoyo | Done |
+| 3 | Splash | Logo pop and fade, bar fill, punch | Scene start | DOScale, DOFade, DOFillAmount, DOPunchScale | Done |
+| 4 | Scene changes | Fade in and out | Load scene | DOFade | Done |
+| 5 | Settings, Pause | Pop in, faster close | Open / close | DOScale, DOFade | Done |
+| 6 | Order card, score, door count, volume value | Pop | Value changes | DOPunchScale | Done |
+| 7 | Wrong door | Shake and red flash | Wrong click | DOShakeAnchorPos, DOColor | Done |
+| 8 | Hearts | Shrink away | Life lost | DOScale | Done |
+| 9 | Game Over / Win | Scale in, fade, score count-up | Game ends | DOScale, DOFade, DOVirtual.Int | Done |
 
-# 2\. Walk through the dark corridors and stairs to find the right door.
+## 9. Playtest
+Not filled in yet.
+- **Tester:**
+- **What confused them:**
+- **What they liked:**
+- **What I changed after the test:**
 
-# 3\. Leave the package at the door and head back or move to the next delivery.
+## 10. AI Use
+Claude (Claude Code) wrote the C# scripts, assembled the scenes and prefabs, generated the UI sprites (panel, icons) and the sound effects and ambience in code, and drafted this README.
 
-# 4\. Survive the shift until all deliveries are done, or fail if you get caught.
-
-# 
-
-# \## 3. Target Experience \& Atmosphere
-
-# \- \*\*Genre:\*\* First-Person Horror / Delivery Simulation
-
-# \- \*\*Atmosphere:\*\* Claustrophobic hallways, flickering lights, footsteps behind doors, and minimal UI so the screen stays focused on the environment.
-
-# 
-
-# \## 4. Screen Flow
-
-# \- \*\*Splash -> Main Menu:\*\* Loads into the main menu after startup.
-
-# \- \*\*Main Menu -> Game HUD:\*\* Clicking \*\*Play\*\* starts the delivery shift.
-
-# \- \*\*Main Menu -> Settings:\*\* Opens audio and mouse sensitivity settings (\*\*Back\*\* returns to Main Menu).
-
-# \- \*\*Main Menu -> Quit:\*\* Closes the game.
-
-# \- \*\*Game HUD <-> Pause:\*\* Pressing `Esc` pauses the game (\*\*Resume\*\* continues, \*\*Settings\*\* opens options, \*\*Main Menu\*\* exits the run).
-
-# \- \*\*Game HUD -> Game Over / Win:\*\* Completing all deliveries opens the \*\*Win\*\* screen; getting caught opens \*\*Game Over\*\* (both allow \*\*Retry\*\* or returning to \*\*Main Menu\*\*).
-
-# 
-
-# \## 5. Screens (6 Total)
-
-# 1\. \*\*Splash:\*\* Dark background with the game title and a simple loading indicator.
-
-# 2\. \*\*Main Menu:\*\* Title with a slow breathing animation, plus \*\*Play\*\*, \*\*Settings\*\*, and \*\*Quit\*\* buttons with click punch feedback.
-
-# 3\. \*\*Settings:\*\* Master/SFX volume sliders, mouse sensitivity slider, and a \*\*Back\*\* button.
-
-# 4\. \*\*Game HUD:\*\* Minimal corner UI showing current target apartment (e.g., \*Apt 4B\*), delivery counter, stamina bar, and interaction prompt (\*\[E] Leave Package\*).
-
-# 5\. \*\*Pause:\*\* Dimmed overlay with \*\*Resume\*\*, \*\*Settings\*\*, and \*\*Main Menu\*\* buttons.
-
-# 6\. \*\*Game Over / Win:\*\* Displays the run result (\*Shift Complete\* or \*You Didn't Make It Out\*), completed deliveries count, \*\*Retry\*\*, and \*\*Main Menu\*\* buttons.
-
-# 
-
-# \## 6. Visual \& Audio Direction
-
-# \- \*\*Color Palette:\*\* Deep charcoal (`#0E0F12`), dark slate panels (`#181B20`), warm amber highlights (`#E09F3E`), crimson alert (`#B8332A`), and off-white text (`#EAE6DF`).
-
-# \- \*\*Typography:\*\* Clean geometric sans-serif via TextMeshPro.
-
-# \- \*\*Audio:\*\* Subtle building ambience, heavy footsteps, door knocks, and crisp UI click sounds.
-
-# 
-
-# \## 7. Project Structure (Unity)
-
-# \- `Assets/Scenes/` — `Splash`, `MainMenu`, `Game`
-
-# \- `Assets/Scripts/` — One C# script per class using `PascalCase`
-
-# \- `Assets/Art/UI/` — UI sprites (`UI\_Button\_\*`, `UI\_Panel\_\*`, `UI\_Icon\_\*`)
-
-# \- `Assets/Fonts/` — Font files and TMP Font Assets
-
-# \- `Assets/Prefabs/` — Reusable UI elements
-
-# \- `Assets/Audio/` — Sound effects and ambient loops
-
-# 
-
+## 11. Credits & Licences
+| Asset | Source | Licence |
+|---|---|---|
+| Space Grotesk font | https://github.com/floriankarsten/space-grotesk | SIL Open Font License 1.1 |
+| DOTween 1.3.045 | https://dotween.demigiant.com | https://dotween.demigiant.com/license.php |
+| Corridor background (`UI_Background_Corridor.jpg`) | Source to be added | Licence to be added |
+| UI sprites and audio | Generated for this project | Own work with AI assistance |
