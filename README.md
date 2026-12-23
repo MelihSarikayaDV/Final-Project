@@ -64,7 +64,7 @@ Video/       Melih-Sarikaya-Gameplay.mp4
 | # | Where | Effect | Trigger | DOTween | Status |
 |---|---|---|---|---|---|
 | 1 | All buttons | Hover grow, punch scale | Hover / click | DOScale, DOPunchScale | Done |
-| 2 | Menu title | Breathing | Always (loop) | DOScale + Yoyo | Done |
+| 2 | Menu title | Letters rise in, then lamp-like flicker | On open, then every few seconds | DOVirtual + Sequence | Done |
 | 3 | Splash | Logo pop and fade, bar fill, punch | Scene start | DOScale, DOFade, DOFillAmount, DOPunchScale | Done |
 | 4 | Scene changes | Fade in and out | Load scene | DOFade | Done |
 | 5 | Settings, Pause | Pop in, faster close | Open / close | DOScale, DOFade | Done |

@@ -182,9 +182,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 2113334a96ddc3f4da4737728e75a297, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::TitleBreathing
-  scale: 1.04
-  halfPeriod: 1.8
+  m_EditorClassIdentifier: Assembly-CSharp::TitleFlicker
 --- !u!114 &100849716
 MonoBehaviour:
   m_ObjectHideFlags: 0
