@@ -277,8 +277,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Button
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 500cc120c20b1654fb5e8ba177a5df0f, type: 2}
-  m_sharedMaterial: {fileID: 2635465362600781068, guid: 500cc120c20b1654fb5e8ba177a5df0f, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 5025b485d85fc7645827f91cbaa66202, type: 2}
+  m_sharedMaterial: {fileID: -7086607499849375061, guid: 5025b485d85fc7645827f91cbaa66202, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []

@@ -30,7 +30,7 @@ You are a late-night courier in a dim apartment building. Each order names an ap
 ## 5. Style Guide
 | Item | Value |
 |---|---|
-| Font | Space Grotesk (Bold for titles and buttons, Regular for body), Caveat (handwritten title note) |
+| Font | Space Grotesk (Bold for titles, Regular for body), Caveat (handwritten title note), Special Elite (typewriter, buttons and subtitle) |
 | Colours | `#0E0F12` background, `#181B20` panels, `#E09F3E` buttons and highlights, `#B8332A` alerts, `#EAE6DF` text |
 | Button style | Small rounded corners, 9-sliced. Primary is amber with dark text, secondary is dark slate with light text |
 | Reference resolution | 1920 × 1080, Match 0.5 |
@@ -87,6 +87,7 @@ Claude (Claude Code) wrote the C# scripts, assembled the scenes and prefabs, gen
 | Asset | Source | Licence |
 |---|---|---|
 | Caveat font (title note) | https://github.com/google/fonts/tree/main/ofl/caveat | SIL Open Font License 1.1 |
+| Special Elite font (buttons, subtitle) | https://github.com/google/fonts/tree/main/apache/specialelite | Apache License 2.0 |
 | Space Grotesk font | https://github.com/floriankarsten/space-grotesk | SIL Open Font License 1.1 |
 | DOTween 1.3.045 | https://dotween.demigiant.com | https://dotween.demigiant.com/license.php |
 | Corridor background (`UI_Background_Corridor.jpg`) | Source to be added | Licence to be added |
