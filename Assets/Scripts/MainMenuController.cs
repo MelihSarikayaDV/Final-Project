@@ -1,29 +1,43 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.UI;
 
+/// <summary>Play, Settings and Quit.</summary>
 public class MainMenuController : MonoBehaviour
 {
-    [SerializeField] private GameObject settingsPanel;
+    [SerializeField] private Button playButton;
+    [SerializeField] private Button settingsButton;
+    [SerializeField] private Button quitButton;
+    [SerializeField] private CanvasGroup menuGroup;
+    [SerializeField] private SettingsPanel settingsPanel;
+    [SerializeField] private SceneFader fader;
 
     private void Start()
     {
-        if (settingsPanel != null)
-        {
-            settingsPanel.SetActive(false);
-        }
+        settingsPanel.gameObject.SetActive(false);
+        playButton.onClick.AddListener(() => fader.LoadScene("Game"));
+        settingsButton.onClick.AddListener(OpenSettings);
+        quitButton.onClick.AddListener(QuitGame);
+        settingsPanel.Closed += () => menuGroup.interactable = true;
     }
 
-    public void OpenSettings()
+    private void Update()
     {
-        settingsPanel.SetActive(true);
+        if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame) settingsPanel.Close();
     }
 
-    public void CloseSettings()
+    private void OpenSettings()
     {
-        settingsPanel.SetActive(false);
+        menuGroup.interactable = false;
+        settingsPanel.Open();
     }
 
-    public void QuitGame()
+    private void QuitGame()
     {
+#if UNITY_EDITOR
+        UnityEditor.EditorApplication.isPlaying = false;
+#else
         Application.Quit();
+#endif
     }
 }
