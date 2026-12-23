@@ -1,6 +1,6 @@
 # Leave At The Door
 
-> A night-shift courier game: memorise the apartment number, then find its door before the timer runs out.
+> A night-shift courier memory game: remember where the doors are, then deliver before the timer runs out.
 
 Name: Melih Sarıkaya · Student No: [ ] · GitHub: MelihSarikayaDV
 Unity version: 6000.6.8f1
@@ -8,13 +8,13 @@ Figma board: https://www.figma.com/design/BnwnVLbZXsRbM4lHLgWMTO/Untitled?node-i
 Gameplay video: `Video/Melih-Sarikaya-Gameplay.mp4`
 
 ## 1. Concept
-You are a late-night courier in a dim apartment building. Each order names an apartment for two seconds; you then have a few seconds to find that door from memory. Deliver 10 packages to finish your shift without losing all three lives.
+You are a late-night courier in a dim apartment building. Each round names two apartments (rounds 1–2) or three (rounds 3–4). The door numbers show for six seconds and then hide, and you deliver to those doors from memory. Clear four rounds to finish your shift without losing all three lives.
 
 ## 2. Core Mechanic
-- **The player:** memorises the order card (2 s, door numbers hidden), then the card turns to `Apt ??`, the numbers appear and the player clicks that door in a 3 × 3 grid. Door numbers are shuffled after every order.
-- **Win when:** 10 packages are delivered.
-- **Lose when:** lives reach 0. A wrong door or an expired timer costs one life.
-- The timer starts after the memorise phase, at 7 seconds, and gets 0.4 s shorter per delivery, down to 3.5 s.
+- **The player:** studies the 3 × 3 door grid for 6 seconds, then clicks the ordered doors, left to right on the order card, after the numbers hide. A wrong door shows its number for a moment. Numbers are shuffled every round.
+- **Win when:** all 4 rounds (10 deliveries) are done.
+- **Lose when:** lives reach 0. A wrong door or an expired round timer costs one life; after a timeout the round restarts with new numbers.
+- The delivery timer is 20 seconds in round 1 and gets 2 s shorter each round, down to 14 s. Time left over is added to the score.
 
 ## 3. Controls
 | Key / Input | Action |
@@ -25,7 +25,7 @@ You are a late-night courier in a dim apartment building. Each order names an ap
 ## 4. UI Vision
 - **Feel:** dark and tense, with quick, snappy feedback.
 - **Inspirations:** *Papers, Please* (one clear order to check against the world), *Five Nights at Freddy's* (time pressure in a dim place), *Firewatch* (flat warm colours and clean type).
-- **At a glance:** the order card shows the target while memorising, the bottom bar shows remaining time, hearts show lives, and the top-right card shows score and progress.
+- **At a glance:** the order card shows the round and its orders (done in green, next in amber), the bottom bar shows remaining time, hearts show lives, and the top-right card shows score and progress.
 
 ## 5. Style Guide
 | Item | Value |

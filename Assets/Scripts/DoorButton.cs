@@ -15,7 +15,10 @@ public class DoorButton : MonoBehaviour
     [SerializeField] private Color correctColor;
     [SerializeField] private Color wrongColor;
 
+    private Tween peek;
+
     public string Number => numberText.text;
+    public bool IsOpen => numberText.enabled;
     public event Action<DoorButton> Clicked;
 
     private void Awake()
@@ -30,14 +33,22 @@ public class DoorButton : MonoBehaviour
         content.DOPunchScale(Vector3.one * 0.06f, 0.2f).SetLink(gameObject);
     }
 
-    /// <summary>Hides the plate text while the player is memorising the order.</summary>
+    /// <summary>Opens or hides the number on the plate.</summary>
     public void ShowNumber(bool visible)
     {
+        peek?.Kill();
         numberText.enabled = visible;
         if (!visible) return;
 
         content.DOKill(true);
         content.DOPunchScale(Vector3.one * 0.06f, 0.2f).SetLink(gameObject);
+    }
+
+    /// <summary>Shows the number for a moment, then hides it again.</summary>
+    public void Peek(float seconds)
+    {
+        ShowNumber(true);
+        peek = DOVirtual.DelayedCall(seconds, () => ShowNumber(false), false).SetLink(gameObject);
     }
 
     public void ShowCorrect()

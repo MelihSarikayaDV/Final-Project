@@ -17,17 +17,37 @@ public class HudView : MonoBehaviour
     [SerializeField] private Color alertColor;
 
     private int lastSecond = -1;
+    private string phaseName = "";
 
-    public void ShowOrder(string apartment)
+    public void ShowRound(int round, int rounds)
     {
-        orderText.text = $"Apt {apartment}";
+        // The small caption above the order is the other text on the card.
+        foreach (TMP_Text text in orderCard.GetComponentsInChildren<TMP_Text>())
+            if (text != orderText) text.text = $"ROUND {round} / {rounds}";
+    }
+
+    /// <summary>Delivered orders are struck through, the next one is highlighted.</summary>
+    public void ShowOrders(string[] apartments, int next)
+    {
+        var parts = new string[apartments.Length];
+        for (int i = 0; i < apartments.Length; i++)
+        {
+            if (i < next) parts[i] = $"<color=#5FBF78><s>{apartments[i]}</s></color>";
+            else if (i == next) parts[i] = $"<color=#E09F3E>{apartments[i]}</color>";
+            else parts[i] = apartments[i];
+        }
+
+        orderText.enableAutoSizing = true;
+        orderText.fontSizeMax = 80f;
+        orderText.textWrappingMode = TextWrappingModes.NoWrap;
+        orderText.text = string.Join("  ", parts);
         Pop(orderCard);
     }
 
-    public void HideOrder()
+    public void ShowPhase(string name)
     {
-        orderText.text = "Apt ??";
-        Pop(orderCard);
+        phaseName = name;
+        lastSecond = -1;
     }
 
     public void ShowScore(int score)
@@ -49,8 +69,8 @@ public class HudView : MonoBehaviour
         if (second == lastSecond) return;
 
         lastSecond = second;
-        timeText.text = $"{second}s";
-        bool urgent = second <= 2;
+        timeText.text = $"{phaseName}  {second}s";
+        bool urgent = second <= 3 && phaseName == "Deliver";
         timeText.color = urgent ? alertColor : textColor;
         if (urgent) Pop(timeText.transform);
     }
