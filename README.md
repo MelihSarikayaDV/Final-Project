@@ -30,7 +30,7 @@ You are a late-night courier in a dim apartment building. Each order names an ap
 ## 5. Style Guide
 | Item | Value |
 |---|---|
-| Font | Space Grotesk (Bold for titles and buttons, Regular for body) |
+| Font | Space Grotesk (Bold for titles and buttons, Regular for body), Caveat (handwritten title note) |
 | Colours | `#0E0F12` background, `#181B20` panels, `#E09F3E` buttons and highlights, `#B8332A` alerts, `#EAE6DF` text |
 | Button style | Small rounded corners, 9-sliced. Primary is amber with dark text, secondary is dark slate with light text |
 | Reference resolution | 1920 × 1080, Match 0.5 |
@@ -64,7 +64,7 @@ Video/       Melih-Sarikaya-Gameplay.mp4
 | # | Where | Effect | Trigger | DOTween | Status |
 |---|---|---|---|---|---|
 | 1 | All buttons | Hover grow, punch scale | Hover / click | DOScale, DOPunchScale | Done |
-| 2 | Menu title | Letters rise in, then lamp-like flicker | On open, then every few seconds | DOVirtual + Sequence | Done |
+| 2 | Delivery note title | Slapped on, then an eye peeks through the peephole "o" | On open, then every few seconds | Sequence + DOScale + DOPunchScale | Done |
 | 3 | Splash | Logo pop and fade, bar fill, punch | Scene start | DOScale, DOFade, DOFillAmount, DOPunchScale | Done |
 | 4 | Scene changes | Fade in and out | Load scene | DOFade | Done |
 | 5 | Settings, Pause | Pop in, faster close | Open / close | DOScale, DOFade | Done |
@@ -86,6 +86,7 @@ Claude (Claude Code) wrote the C# scripts, assembled the scenes and prefabs, gen
 ## 11. Credits & Licences
 | Asset | Source | Licence |
 |---|---|---|
+| Caveat font (title note) | https://github.com/google/fonts/tree/main/ofl/caveat | SIL Open Font License 1.1 |
 | Space Grotesk font | https://github.com/floriankarsten/space-grotesk | SIL Open Font License 1.1 |
 | DOTween 1.3.045 | https://dotween.demigiant.com | https://dotween.demigiant.com/license.php |
 | Corridor background (`UI_Background_Corridor.jpg`) | Source to be added | Licence to be added |

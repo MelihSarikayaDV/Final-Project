@@ -4,7 +4,7 @@ using UnityEngine;
 using UnityEngine.UI;
 
 /// <summary>
-/// Logo story: a door appears, a parcel is left, the title rises. While loading the door creaks open,
+/// Logo story: a door appears, a parcel is left, the delivery note is slapped on. While loading the door creaks open,
 /// then the parcel is taken inside, the door slams and the Main Menu loads.
 /// </summary>
 public class SplashController : MonoBehaviour
@@ -25,17 +25,13 @@ public class SplashController : MonoBehaviour
     [SerializeField] private CanvasGroup parcelGroup;
     [SerializeField] private Image glow;
     [SerializeField] private RectTransform floorLight;
-    [SerializeField] private TMP_Text title;
+    [SerializeField] private DeliveryNote note;
     [SerializeField] private AudioSource effectSource;
     [SerializeField] private AudioClip thudClip;
 
-    private const float LetterDelay = 0.045f;
-    private const float LetterTime = 0.35f;
-
-    private Vector3[][] restVertices;
-
     private void Start()
     {
+        note.GetComponent<CanvasGroup>().alpha = 0f;
         Vector2 doorHome = doorMark.anchoredPosition;
         Vector2 parcelHome = parcel.anchoredPosition;
 
@@ -49,13 +45,6 @@ public class SplashController : MonoBehaviour
         floorLight.localScale = new Vector3(0f, 1f, 1f);
         door.Open = 0f;
 
-        title.ForceMeshUpdate();
-        TMP_MeshInfo[] meshes = title.textInfo.meshInfo;
-        restVertices = new Vector3[meshes.Length][];
-        for (int i = 0; i < meshes.Length; i++) restVertices[i] = (Vector3[])meshes[i].vertices.Clone();
-        float titleTime = title.textInfo.characterCount * LetterDelay + LetterTime;
-        ShowTitle(0f);
-
         Sequence sequence = DOTween.Sequence().SetLink(gameObject);
 
         // Door arrives.
@@ -68,8 +57,9 @@ public class SplashController : MonoBehaviour
         sequence.InsertCallback(0.66f, Thud);
         sequence.Append(parcel.DOPunchScale(new Vector3(0.18f, -0.18f, 0f), 0.25f));
 
-        // Title rises letter by letter.
-        sequence.Append(DOVirtual.Float(0f, titleTime, titleTime, ShowTitle).SetEase(Ease.Linear));
+        // The note is slapped on below.
+        sequence.Append(note.Appear());
+        sequence.InsertCallback(sequence.Duration() - 0.27f, Thud);
 
         // Loading: the door creaks open and light spills out.
         sequence.Append(barFill.DOFillAmount(1f, loadSeconds).SetEase(Ease.InOutSine)
@@ -100,26 +90,4 @@ public class SplashController : MonoBehaviour
     }
 
     private void Thud() => effectSource.PlayOneShot(thudClip);
-
-    private void ShowTitle(float time)
-    {
-        TMP_TextInfo info = title.textInfo;
-        for (int i = 0; i < info.characterCount; i++)
-        {
-            TMP_CharacterInfo character = info.characterInfo[i];
-            if (!character.isVisible) continue;
-
-            float progress = Mathf.Clamp01((time - i * LetterDelay) / LetterTime);
-            Vector3 offset = Vector3.down * (40f * (1f - DOVirtual.EasedValue(0f, 1f, progress, Ease.OutBack)));
-            int mesh = character.materialReferenceIndex;
-            for (int corner = 0; corner < 4; corner++)
-            {
-                int index = character.vertexIndex + corner;
-                info.meshInfo[mesh].vertices[index] = restVertices[mesh][index] + offset;
-                info.meshInfo[mesh].colors32[index].a = (byte)(255f * progress);
-            }
-        }
-
-        title.UpdateVertexData(TMP_VertexDataUpdateFlags.Vertices | TMP_VertexDataUpdateFlags.Colors32);
-    }
 }
