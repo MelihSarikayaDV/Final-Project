@@ -82,7 +82,7 @@ Not filled in yet.
 - **What I changed after the test:**
 
 ## 10. AI Use
-Claude (Claude Code) wrote the C# scripts, assembled the scenes and prefabs, generated the UI sprites (panel, icons) and the sound effects and ambience in code, drafted this README, and recorded the closing 4:3 segment of the gameplay video with an automated script (the rest of the video is my own recording).
+Claude Code helped with the code, scenes, UI sprites, sounds, Figma board, README and the 4:3 part of the video.
 
 ## 11. Credits & Licences
 | Asset | Source | Licence |
