@@ -90,5 +90,5 @@ Claude Code helped with the code, scenes, UI sprites, sounds, Figma board, READM
 | Special Elite font (buttons, subtitle) | https://github.com/google/fonts/tree/main/apache/specialelite | Apache License 2.0 |
 | Space Grotesk font | https://github.com/floriankarsten/space-grotesk | SIL Open Font License 1.1 |
 | DOTween 1.3.045 | https://dotween.demigiant.com | https://dotween.demigiant.com/license.php |
-| Corridor background (`UI_Background_Corridor.jpg`) | Source to be added | Licence to be added |
+| Corridor background (`UI_Background_Corridor.jpg`) | Downloaded from the internet, original source not recorded | Unknown |
 | UI sprites and audio | Generated for this project | Own work with AI assistance |
