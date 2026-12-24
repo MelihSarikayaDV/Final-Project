@@ -21,6 +21,7 @@ You are a late-night courier in a dim apartment building. Each round names two a
 |---|---|
 | Left mouse click | Choose a door, press buttons |
 | ESC | Pause / resume, close Settings |
+| F4 | Switch between full screen and a 4:3 window (build only) |
 
 ## 4. UI Vision
 - **Feel:** dark and tense, with quick, snappy feedback.
@@ -64,8 +65,8 @@ Video/       Melih-Sarikaya-Gameplay.mp4
 | # | Where | Effect | Trigger | DOTween | Status |
 |---|---|---|---|---|---|
 | 1 | All buttons | Hover grow, punch scale | Hover / click | DOScale, DOPunchScale | Done |
-| 2 | Delivery note title | Slapped on, then an eye peeks through the peephole "o" | On open, then every few seconds | Sequence + DOScale + DOPunchScale | Done |
-| 3 | Splash | Logo pop and fade, bar fill, punch | Scene start | DOScale, DOFade, DOFillAmount, DOPunchScale | Done |
+| 2 | Delivery note title | Slapped on and breathing slowly; an eye peeks through the peephole "o" | On open, then every few seconds | Sequence + DOScale + DOPunchScale | Done |
+| 3 | Splash | Door appears, parcel drops, note is slapped on; door creaks open while the bar fills, then slams | Scene start | Sequence + DOAnchorPos, DOFade, DOFillAmount, DOPunchScale, DOShakeAnchorPos | Done |
 | 4 | Scene changes | Fade in and out | Load scene | DOFade | Done |
 | 5 | Settings, Pause | Pop in, faster close | Open / close | DOScale, DOFade | Done |
 | 6 | Order card, score, door count, volume value | Pop | Value changes | DOPunchScale | Done |
@@ -81,7 +82,7 @@ Not filled in yet.
 - **What I changed after the test:**
 
 ## 10. AI Use
-Claude (Claude Code) wrote the C# scripts, assembled the scenes and prefabs, generated the UI sprites (panel, icons) and the sound effects and ambience in code, and drafted this README.
+Claude (Claude Code) wrote the C# scripts, assembled the scenes and prefabs, generated the UI sprites (panel, icons) and the sound effects and ambience in code, drafted this README, and recorded the closing 4:3 segment of the gameplay video with an automated script (the rest of the video is my own recording).
 
 ## 11. Credits & Licences
 | Asset | Source | Licence |
