@@ -28,8 +28,14 @@ public class DeliveryNote : MonoBehaviour
     private void Start()
     {
         PlacePeephole();
-        if (appearOnStart) Appear();
+        // Slapped on, then it breathes slowly.
+        if (appearOnStart) Appear().OnComplete(Breathe);
         SchedulePeek(1.4f);
+    }
+
+    private void Breathe()
+    {
+        transform.DOScale(restScale * 1.03f, 1.8f).SetEase(Ease.InOutSine).SetLoops(-1, LoopType.Yoyo).SetLink(gameObject);
     }
 
     /// <summary>The note is slapped onto the door.</summary>
