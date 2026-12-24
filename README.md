@@ -76,8 +76,8 @@ Video/       Melih-Sarikaya-Gameplay.mp4
 
 ## 9. Playtest
 - **Tester:** Enes Taha
-- **What confused them:**
-- **What they liked:**
+- **What confused them:** Nothing specific was noted.
+- **What they liked:** The background image and the opening animation.
 - **What I changed after the test:** Based on his feedback, I replaced the simple breathing "Leave At The Door" title with the animated delivery note (slapped on, breathing, an eye in the peephole).
 
 ## 10. AI Use
