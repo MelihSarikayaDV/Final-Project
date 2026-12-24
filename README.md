@@ -75,11 +75,10 @@ Video/       Melih-Sarikaya-Gameplay.mp4
 | 9 | Game Over / Win | Scale in, fade, score count-up | Game ends | DOScale, DOFade, DOVirtual.Int | Done |
 
 ## 9. Playtest
-Not filled in yet.
-- **Tester:**
+- **Tester:** Enes Taha
 - **What confused them:**
 - **What they liked:**
-- **What I changed after the test:**
+- **What I changed after the test:** Based on his feedback, I replaced the simple breathing "Leave At The Door" title with the animated delivery note (slapped on, breathing, an eye in the peephole).
 
 ## 10. AI Use
 Claude Code helped with the code, scenes, UI sprites, sounds, Figma board, README and the 4:3 part of the video.
