@@ -2,7 +2,7 @@
 
 > A night-shift courier memory game: remember where the doors are, then deliver before the timer runs out.
 
-Name: Melih Sarıkaya · Student No: [ ] · GitHub: MelihSarikayaDV
+Name: Melih Sarıkaya · Student No: 240404027 · GitHub: MelihSarikayaDV
 Unity version: 6000.6.8f1
 Figma board: https://www.figma.com/design/BnwnVLbZXsRbM4lHLgWMTO/Untitled?node-id=0-1&t=rTq9YW3mcNjP940n-1
 Gameplay video: `Video/Melih-Sarikaya-Gameplay.mp4`
